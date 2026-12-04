@@ -1,0 +1,38 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { currentPath = '/' } = Astro.props;
+const isGallery = currentPath.includes('/gallery');
+const isContact = currentPath.includes('/contact');
+const isHome = !isGallery && !isContact;
+---
+
+<header class="navbar">
+  <nav class="container navbar__inner" aria-label="Hlavní navigace">
+    <a href="/" class="navbar__brand">TomArt</a>
+
+    <button
+      type="button"
+      class="navbar__toggle"
+      aria-expanded="false"
+      aria-controls="main-menu"
+      aria-label="Přepnout menu"
+    >
+      Menu ☰
+    </button>
+
+    <ul id="main-menu" class="navbar__menu">
+      <li><a href="/" class={`navbar__link ${isHome ? 'navbar__link--active' : ''}`.trim()}>Domů</a></li>
+      <li><a href="/gallery" class={`navbar__link ${isGallery ? 'navbar__link--active' : ''}`.trim()}>Galerie</a></li>
+      <li><a href="/contact" class={`navbar__link ${isContact ? 'navbar__link--active' : ''}`.trim()}>Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector('.navbar__toggle');
+  const menu = document.querySelector('#main-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('navbar__menu--open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

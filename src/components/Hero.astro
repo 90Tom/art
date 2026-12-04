@@ -1,0 +1,13 @@
+---
+const { title, subtitle, compact = false } = Astro.props;
+---
+
+<section class={`hero ${compact ? 'hero--compact' : ''}`.trim()}>
+  <div class="hero__overlay">
+    <div class="container hero__content">
+      <h1>{title}</h1>
+      {subtitle && <p class="hero__subtitle">{subtitle}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+---
+const { variant = 'primary', href = '', type = 'button', className = '' } = Astro.props;
+const classes = `btn btn--${variant} ${className}`.trim();
+---
+
+{href ? (
+  <a href={href} class={classes}><slot /></a>
+) : (
+  <button type={type} class={classes}><slot /></button>
+)}

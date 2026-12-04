@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ArtCard from '../components/ArtCard.astro';
+import artworks from '../data/artworks.json';
+---
+
+<Layout title="Galerie | TomArt">
+  <Hero
+    title="Galerie kreseb"
+    subtitle="Vyfiltruj si anime kresby, realistické portréty nebo ostatní skici."
+    compact={true}
+  />
+
+  <section class="container section" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Kategorie</h2>
+
+    <div class="filters" role="group" aria-label="Filtrovat kresby">
+      <button type="button" class="btn btn--outline btn--active filter-btn" data-filter="all" aria-pressed="true">Vše</button>
+      <button type="button" class="btn btn--outline filter-btn" data-filter="anime" aria-pressed="false">Anime</button>
+      <button type="button" class="btn btn--outline filter-btn" data-filter="portraits" aria-pressed="false">Portréty</button>
+      <button type="button" class="btn btn--outline filter-btn" data-filter="other" aria-pressed="false">Ostatní</button>
+    </div>
+
+    <div class="cards-grid cards-grid--3" id="gallery-grid">
+      {artworks.map((art) => (
+        <ArtCard artwork={art} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#gallery-grid .card-wrapper');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = (btn as HTMLElement).dataset.filter;
+
+      buttons.forEach((b) => {
+        b.classList.remove('btn--active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('btn--active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      cards.forEach((card) => {
+        const match = selected === 'all' || (card as HTMLElement).dataset.category === selected;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ArtCard from '../components/ArtCard.astro';
+import artworks from '../data/artworks.json';
+
+const featuredArt = artworks.filter((item) => item.featured);
+---
+
+<Layout title="TomArt | Moje kresby">
+  <Hero
+    title="Vítej na TomArt"
+    subtitle="Už nějakou chvíli jsem chtěl něco nakreslit, protože celý život mám rád kreslení, i když jsem nikdy neměl moc šancí to zkusit. Jednoho dne jsem nakreslil Hatsune Miku a pak jsem pár týdnů v kuse jen kreslil – hlavně anime holky, kresby pro kamarády a realistické portréty tužkou."
+    compact={true}
+  />
+
+  <section class="container section" aria-label="Výběr oblíbených kreseb">
+    <div class="showcase-grid">
+      {featuredArt.map((art) => (
+        <ArtCard artwork={art} minimal={true} />
+      ))}
+    </div>
+  </section>
+</Layout>
