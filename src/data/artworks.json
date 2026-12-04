@@ -310,5 +310,17 @@
     "alt": "Ručně vyrobená malá figurka Roxy Migurdia z anime Mushoku Tensei",
     "featured": false,
     "wide": false
+  },
+  {
+    "id": "art27",
+    "title": "Překvapení",
+    "category": "anime",
+    "categoryLabel": "Anime",
+    "description": "Kresba anime holky jako dárek pro pana učitele.",
+    "medium": "Tužka",
+    "image": "/art27.png",
+    "alt": "Kresba anime holky jako dárek pro pana učitele",
+    "featured": false,
+    "wide": false
   }
 ]
