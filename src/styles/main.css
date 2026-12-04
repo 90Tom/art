@@ -344,3 +344,55 @@
     }
   }
 }
+
+@layer components {
+  .hero__content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__subtitle {
+    max-width: 70ch;
+  }
+
+  .filters {
+    justify-content: center;
+  }
+
+  .card {
+    box-shadow: 0 6px 18px rgba(217, 70, 128, 0.09);
+  }
+
+  .card--minimal {
+    padding: 0.45rem;
+    transition: transform 0.2s ease;
+  }
+
+  .card--minimal:hover {
+    transform: translateY(-4px);
+  }
+
+  .card--minimal .card__img {
+    border-radius: var(--radius-sm);
+  }
+
+  .contact-wrap {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .faq-box {
+    margin-top: var(--space-xl);
+  }
+
+  .footer__inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@layer utilities {
+  .text-center {
+    text-align: center;
+  }
+}

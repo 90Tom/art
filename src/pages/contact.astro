@@ -13,47 +13,41 @@ import faq from '../data/faq.json';
     compact={true}
   />
 
-  <section class="container section" aria-labelledby="contact-heading">
-    <div class="contact-layout">
-      <div>
-        <h2 id="contact-heading">Poslat žádost</h2>
-        <form class="form" id="request-form">
-          <div class="form__group">
-            <label for="sender-name" class="form__label">Tvoje jméno</label>
-            <input id="sender-name" name="name" type="text" class="form__input" required />
-          </div>
+  <section class="container section contact-wrap" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="text-center">Poslat žádost</h2>
 
-          <div class="form__group">
-            <label for="sender-email" class="form__label">Tvůj e-mail</label>
-            <input id="sender-email" name="email" type="email" class="form__input" required />
-          </div>
-
-          <div class="form__group">
-            <label for="art-type" class="form__label">Styl kresby</label>
-            <select id="art-type" name="type" class="form__input">
-              <option value="Anime">Anime</option>
-              <option value="Portrét">Realistický portrét</option>
-              <option value="Ostatní">Ostatní / Skica</option>
-            </select>
-          </div>
-
-          <div class="form__group">
-            <label for="art-message" class="form__label">Co bys chtěl/a nakreslit?</label>
-            <textarea id="art-message" name="message" rows="4" class="form__input" required></textarea>
-          </div>
-
-          <Button type="submit" variant="primary">Otevřít e-mail se žádostí</Button>
-          <p id="form-status" class="form__status" aria-live="polite"></p>
-        </form>
+    <form class="form" id="request-form">
+      <div class="form__group">
+        <label for="sender-name" class="form__label">Tvoje jméno</label>
+        <input id="sender-name" name="name" type="text" class="form__input" required />
       </div>
 
-      <div>
-        <h2>Časté dotazy</h2>
-        <Accordion items={faq} bordered={true} />
-        <p class="mt-md">
-          Nebo napiš rovnou na: <a href="mailto:tomtom.machacek@gmail.com">tomtom.machacek@gmail.com</a>
-        </p>
+      <div class="form__group">
+        <label for="sender-email" class="form__label">Tvůj e-mail</label>
+        <input id="sender-email" name="email" type="email" class="form__input" required />
       </div>
+
+      <div class="form__group">
+        <label for="art-type" class="form__label">Styl kresby</label>
+        <select id="art-type" name="type" class="form__input">
+          <option value="Anime">Anime</option>
+          <option value="Portrét">Portrét</option>
+          <option value="Ostatní">Ostatní</option>
+        </select>
+      </div>
+
+      <div class="form__group">
+        <label for="art-message" class="form__label">Co bys chtěl/a nakreslit?</label>
+        <textarea id="art-message" name="message" rows="4" class="form__input" required></textarea>
+      </div>
+
+      <Button type="submit" variant="primary">Odeslat žádost</Button>
+      <p id="form-status" class="form__status" aria-live="polite"></p>
+    </form>
+
+    <div class="faq-box">
+      <h2 class="text-center">Časté dotazy</h2>
+      <Accordion items={faq} bordered={true} />
     </div>
   </section>
 </Layout>
@@ -62,15 +56,27 @@ import faq from '../data/faq.json';
   const form = document.querySelector('#request-form') as HTMLFormElement | null;
   const status = document.querySelector('#form-status');
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    const subject = encodeURIComponent(`Žádost o kresbu (${data.get('type')}) – ${data.get('name')}`);
-    const body = encodeURIComponent(
-      `Jméno: ${data.get('name')}\nE-mail: ${data.get('email')}\nStyl: ${data.get('type')}\n\nNápad:\n${data.get('message')}`
-    );
+    if (status) status.textContent = 'Odesílám...';
 
-    if (status) status.textContent = 'Otevírám tvůj e-mailový klient...';
-    window.location.href = `mailto:tomtom.machacek@gmail.com?subject=${subject}&body=${body}`;
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/tomtom.machacek@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+
+      if (res.ok) {
+        if (status) status.textContent = 'Odesláno! Brzy se ozvu.';
+        form.reset();
+      } else {
+        if (status) status.textContent = 'Něco se pokazilo, napiš prosím na tomtom.machacek@gmail.com.';
+      }
+    } catch {
+      if (status) status.textContent = 'Chyba připojení, napiš prosím na tomtom.machacek@gmail.com.';
+    }
   });
 </script>
