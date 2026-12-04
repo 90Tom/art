@@ -16,7 +16,7 @@ import faq from '../data/faq.json';
   <section class="container section contact-wrap" aria-labelledby="contact-heading">
     <h2 id="contact-heading" class="text-center">Poslat žádost</h2>
 
-    <form class="form" id="request-form">
+    <form class="form" action="https://formsubmit.co/tomtom.machacek@gmail.com" method="POST">
       <div class="form__group">
         <label for="sender-name" class="form__label">Tvoje jméno</label>
         <input id="sender-name" name="name" type="text" class="form__input" required />
@@ -41,8 +41,7 @@ import faq from '../data/faq.json';
         <textarea id="art-message" name="message" rows="4" class="form__input" required></textarea>
       </div>
 
-      <Button type="submit" variant="primary">Odeslat žádost</Button>
-      <p id="form-status" class="form__status" aria-live="polite"></p>
+      <Button type="submit" variant="primary">Odeslat</Button>
     </form>
 
     <div class="faq-box">
@@ -51,32 +50,3 @@ import faq from '../data/faq.json';
     </div>
   </section>
 </Layout>
-
-<script>
-  const form = document.querySelector('#request-form') as HTMLFormElement | null;
-  const status = document.querySelector('#form-status');
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (status) status.textContent = 'Odesílám...';
-
-    const data = new FormData(form);
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/tomtom.machacek@gmail.com', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      });
-
-      if (res.ok) {
-        if (status) status.textContent = 'Odesláno! Brzy se ozvu.';
-        form.reset();
-      } else {
-        if (status) status.textContent = 'Něco se pokazilo, napiš prosím na tomtom.machacek@gmail.com.';
-      }
-    } catch {
-      if (status) status.textContent = 'Chyba připojení, napiš prosím na tomtom.machacek@gmail.com.';
-    }
-  });
-</script>
