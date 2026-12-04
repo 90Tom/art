@@ -60,7 +60,7 @@
 
   .section { padding-block: var(--space-lg); }
 
-  /* Navbar */
+  /* navbar */
   .navbar {
     background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
@@ -122,7 +122,7 @@
     .navbar__menu { display: flex; width: auto; flex-direction: row; padding-top: 0; }
   }
 
-  /* Hero */
+  /* hero */
   .hero {
     background-color: var(--color-pink-soft);
     border-bottom: 1px solid var(--color-border);
@@ -141,7 +141,7 @@
 
   .hero__subtitle { color: var(--color-text-muted); max-width: 70ch; }
 
-  /* Buttons */
+  /* tlacitka */
   .btn {
     display: inline-block;
     padding: 0.5rem 1rem;
@@ -177,7 +177,7 @@
     border-color: var(--color-primary);
   }
 
-  /* Home & Gallery Grids */
+  /* home a gallery grid */
   .showcase-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -247,7 +247,7 @@
     }
   }
 
-  /* Filters */
+  /* filtry */
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -256,7 +256,7 @@
     margin-bottom: var(--space-md);
   }
 
-  /* Contact & Accordion */
+  /* kontakt a harmonika */
   .contact-wrap {
     max-width: 600px;
     margin-inline: auto;
@@ -283,7 +283,7 @@
   .accordion__summary { font-weight: 600; cursor: pointer; }
   .accordion__content { margin-top: var(--space-xs); color: var(--color-text-muted); }
 
-  /* Footer */
+  /* paticka */
   .footer {
     background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);
