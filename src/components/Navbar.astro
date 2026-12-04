@@ -8,7 +8,7 @@ const isHome = !isGallery && !isContact;
 
 <header class="navbar">
   <nav class="container navbar__inner" aria-label="Hlavní navigace">
-    <a href="/" class="navbar__brand">TomArt</a>
+    <a href={`${base}/`} class="navbar__brand">TomArt</a>
 
     <button
       type="button"
@@ -21,9 +21,9 @@ const isHome = !isGallery && !isContact;
     </button>
 
     <ul id="main-menu" class="navbar__menu">
-      <li><a href="/" class={`navbar__link ${isHome ? 'navbar__link--active' : ''}`.trim()}>Domů</a></li>
-      <li><a href="/gallery" class={`navbar__link ${isGallery ? 'navbar__link--active' : ''}`.trim()}>Galerie</a></li>
-      <li><a href="/contact" class={`navbar__link ${isContact ? 'navbar__link--active' : ''}`.trim()}>Kontakt</a></li>
+      <li><a href={`${base}/`} class={`navbar__link ${isHome ? 'navbar__link--active' : ''}`.trim()}>Domů</a></li>
+      <li><a href={`${base}/gallery`} class={`navbar__link ${isGallery ? 'navbar__link--active' : ''}`.trim()}>Galerie</a></li>
+      <li><a href={`${base}/contact`} class={`navbar__link ${isContact ? 'navbar__link--active' : ''}`.trim()}>Kontakt</a></li>
     </ul>
   </nav>
 </header>

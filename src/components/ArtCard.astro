@@ -9,7 +9,7 @@ const { artwork, minimal = false } = Astro.props;
 >
   <article class={`card ${minimal ? 'card--minimal' : ''}`.trim()}>
     <div class="card__media">
-      <img src={artwork.image} alt={artwork.alt} class="card__img" loading="lazy" />
+      <img src={`${base}${artwork.image}`} alt={artwork.alt} class="card__img" loading="lazy" />
     </div>
     {!minimal && (
       <div class="card__body">
